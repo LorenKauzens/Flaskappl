@@ -1,0 +1,37 @@
+Flask Brute-Force + CAPTCHA Bypass Lab
+	This lab simulates a brute-force attack scenario using a custom-built Flask web app, enhanced with a math-based CAPTCHA. It provides a controlled environment to understand both offensive attack automation and defensive validation techniques, including CAPTCHA bypass.
+What’s Included:
+Custom login form with built-in CAPTCHA
+Python script that parses and solves CAPTCHA automatically
+Username + password brute-force dictionary attack
+Login attempt logging with timestamp
+Rate-limiting (account lockout after 5 failures)
+Clean HTML-based login interface
+Skills Demonstrated:
+Flask web app development
+CAPTCHA generation and validation
+Automation scripting using Requests and BeautifulSoup
+Ethical brute-force attack modeling
+HTML parsing and input extraction
+Login security & brute-force protection logic
+How It Works
+✅ 1. Login Flow
+Web app listens at / and shows a login form
+User submits username, password, and a math CAPTCHA answer
+Backend checks credentials and CAPTCHA correctness
+Failed login attempts are recorded in login_attempts.log
+Account is locked after 5 incorrect attempts
+
+✅ 2. CAPTCHA Logic
+CAPTCHA is a simple math expression ( 2 + 4) generated using random
+Stored in a session cookie and compared on submission
+Reset after every page load
+
+✅ 3. Attack Script
+Attack.py loads usernames and passwords
+Uses BeautifulSoup to extract the CAPTCHA from HTML
+Solves the CAPTCHA dynamically using eval()
+Sends POST requests with all fields
+Stops after the first successful login
+
+
